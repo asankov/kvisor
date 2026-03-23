@@ -40,10 +40,10 @@ RUN export DEBIAN_FRONTEND=noninteractive && \
 
 ARG TARGETARCH
 RUN export DEBIAN_FRONTEND=noninteractive && \
-    curl -L -o /tmp/golang.tar.xz https://go.dev/dl/go1.21.5.linux-$TARGETARCH.tar.gz && \
-    tar -C /usr/local -xzf /tmp/golang.tar.xz && \
+    curl -L -o /tmp/golang.tar.gz https://go.dev/dl/go1.25.8.linux-$TARGETARCH.tar.gz && \
+    tar -C /usr/local -xzf /tmp/golang.tar.gz && \
     update-alternatives --install /usr/bin/go go /usr/local/go/bin/go 1 && \
-    rm /tmp/golang.tar.xz
+    rm /tmp/golang.tar.gz
 
 RUN export DEBIAN_FRONTEND=noninteractive && \
     curl -L -o /tmp/bpftool.tar.xz https://github.com/libbpf/bpftool/releases/download/v7.3.0/bpftool-v7.3.0-$TARGETARCH.tar.gz && \
